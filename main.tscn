@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=4 uid="uid://da27ex7k2w7sq"]
+[gd_scene load_steps=32 format=4 uid="uid://da27ex7k2w7sq"]
 
 [ext_resource type="Script" uid="uid://1qvdpbm4mnot" path="res://Scripts/player_controller.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://cht6rb6jnr1tn" path="res://Scripts/world_clock.gd" id="1_efxa6"]
@@ -20,6 +20,9 @@
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_1bvp3"]
 a = Vector2(-6, 0)
 b = Vector2(6, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cqfq"]
+size = Vector2(16, 19)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
 
@@ -187,6 +190,13 @@ offset = Vector2(0, -8)
 y_sort_enabled = true
 shape = SubResource("SegmentShape2D_1bvp3")
 
+[node name="Area2D" type="Area2D" parent="Tilemap/Objects/Door"]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tilemap/Objects/Door/Area2D"]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_2cqfq")
+
 [node name="Plot" type="StaticBody2D" parent="Tilemap/Objects" node_paths=PackedStringArray("sprite")]
 position = Vector2(-112, 32)
 input_pickable = true
@@ -207,6 +217,7 @@ unique_name_in_owner = true
 z_index = 1
 y_sort_enabled = true
 position = Vector2(121.599, -21.4509)
+collision_layer = 3
 script = ExtResource("1_0xm2m")
 inventory = ExtResource("10_dg77c")
 
@@ -293,3 +304,6 @@ shape = SubResource("CircleShape2D_w48qg")
 [node name="PickupRange" type="CollisionShape2D" parent="Player/LootRange"]
 shape = SubResource("CircleShape2D_vivmo")
 debug_color = Color(0.276782, 0.631831, 9.62615e-07, 0.42)
+
+[connection signal="body_entered" from="Tilemap/Objects/Door/Area2D" to="Tilemap/Objects/Door" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Tilemap/Objects/Door/Area2D" to="Tilemap/Objects/Door" method="_on_area_2d_body_exited"]
