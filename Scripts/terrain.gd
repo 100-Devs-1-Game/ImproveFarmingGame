@@ -17,6 +17,9 @@ func _input(event):
 		var data = get_cell_tile_data(coords)
 		
 		if data != null:
-			# place dirt tile
-			dirt_layer.set_cells_terrain_connect([coords], 1, 1)
-			pass
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				# place dirt tile
+				dirt_layer.set_cells_terrain_connect([coords], 1, 1)
+			elif event.button_index == MOUSE_BUTTON_RIGHT:
+				#TODO: If dirt tile, replace with normal grass (like an undo button)
+				pass
